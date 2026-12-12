@@ -1,11 +1,7 @@
 using System;
-#if XF
-using Xamarin.Forms.Mocks;
-#else
 using Microsoft.Maui.Dispatching;
-#endif
 
-namespace XamarinForms.CalendarComponent.Tests
+namespace Maui.CalendarComponent.Tests
 {
     /// <summary>
     /// Minimal headless platform so controls can be created outside of a device:
@@ -15,14 +11,9 @@ namespace XamarinForms.CalendarComponent.Tests
     {
         public static void Init()
         {
-#if XF
-            MockForms.Init();
-#else
             DispatcherProvider.SetCurrent(new SyncDispatcherProvider());
-#endif
         }
 
-#if !XF
         private sealed class SyncDispatcherProvider : IDispatcherProvider
         {
             private static readonly IDispatcher Dispatcher = new SyncDispatcher();
@@ -48,6 +39,5 @@ namespace XamarinForms.CalendarComponent.Tests
 
             public IDispatcherTimer CreateTimer() => throw new NotSupportedException();
         }
-#endif
     }
 }

@@ -2,7 +2,7 @@ using Foundation;
 using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 
-namespace XamarinForms.CalendarComponent
+namespace Maui.CalendarComponent
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

@@ -3,16 +3,21 @@ using System.Globalization;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 
-namespace XamarinForms.CalendarComponent.Converters
+namespace Maui.CalendarComponent.Converters
 {
-    public class DayOfWeekToAbbreviatedName : IValueConverter
+    public class DateTimeToDayConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var dayOfWeek = (DayOfWeek) value;
-            var abbreviatedDayName = CultureInfo.CurrentCulture.DateTimeFormat.AbbreviatedDayNames[(int) dayOfWeek];
+            if (value == null)
+            {
+                return null;
+            }
+        
+            var dateTime = (DateTime) value;
+            var day = dateTime.Day.ToString();
 
-            return abbreviatedDayName;
+            return day;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

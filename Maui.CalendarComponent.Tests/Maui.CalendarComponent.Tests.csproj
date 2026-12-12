@@ -14,14 +14,14 @@
     <OutputType>Exe</OutputType>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <RootNamespace>XamarinForms.CalendarComponent.Tests</RootNamespace>
+    <RootNamespace>Maui.CalendarComponent.Tests</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\XamarinForms.CalendarComponent\Components\*.cs" Link="Control\Components\%(Filename)%(Extension)" />
-    <Compile Include="..\XamarinForms.CalendarComponent\Converters\*.cs" Link="Control\Converters\%(Filename)%(Extension)" />
-    <Compile Include="..\XamarinForms.CalendarComponent\Extensions\*.cs" Link="Control\Extensions\%(Filename)%(Extension)" />
-    <MauiXaml Include="..\XamarinForms.CalendarComponent\Components\Calendar.xaml" Link="Control\Components\Calendar.xaml" />
+    <Compile Include="..\Maui.CalendarComponent\Components\*.cs" Link="Control\Components\%(Filename)%(Extension)" />
+    <Compile Include="..\Maui.CalendarComponent\Converters\*.cs" Link="Control\Converters\%(Filename)%(Extension)" />
+    <Compile Include="..\Maui.CalendarComponent\Extensions\*.cs" Link="Control\Extensions\%(Filename)%(Extension)" />
+    <MauiXaml Include="..\Maui.CalendarComponent\Components\Calendar.xaml" Link="Control\Components\Calendar.xaml" />
   </ItemGroup>
 
   <ItemGroup>
