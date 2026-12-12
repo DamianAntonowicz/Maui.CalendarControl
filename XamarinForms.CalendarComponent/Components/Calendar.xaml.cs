@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using Xamarin.Forms;
+using Microsoft.Maui;
+using Microsoft.Maui.Controls;
 
 namespace XamarinForms.CalendarComponent.Components
 {
@@ -268,6 +269,13 @@ namespace XamarinForms.CalendarComponent.Components
                 GridDays.ColumnDefinitions[6].Width = GridLength.Star;
             }
 
+            // Xamarin.Forms clamped children to the zero-width weekend columns; MAUI lets them
+            // overflow, so the days left in those columns have to be hidden explicitly.
+            foreach (var calendarDay in _days)
+            {
+                calendarDay.IsVisible = ShowWeekends || Grid.GetColumn(calendarDay) < 5;
+            }
+
             var weeksInMonth = Date.WeeksInMonth(FirstDayOfWeek);
 
             if (GridDays.RowDefinitions.Count < weeksInMonth)
@@ -386,8 +394,8 @@ namespace XamarinForms.CalendarComponent.Components
             {
                 calendarDay = new CalendarDay
                 {
-                    HorizontalOptions = LayoutOptions.CenterAndExpand,
-                    VerticalOptions = LayoutOptions.CenterAndExpand,
+                    HorizontalOptions = LayoutOptions.Center,
+                    VerticalOptions = LayoutOptions.Center,
                     ControlTemplate = DayControlTemplate,
                     Date = date,
                 };
@@ -426,7 +434,7 @@ namespace XamarinForms.CalendarComponent.Components
                     DayUpdated?.Invoke(this, new CalendarDayAddedEventArgs(calendarDay));
                 }
                 
-                Device.BeginInvokeOnMainThread(() =>
+                Dispatcher.Dispatch(() =>
                 {
                     if (isVisible)
                     {
@@ -497,8 +505,9 @@ namespace XamarinForms.CalendarComponent.Components
                 CalendarWeekDayHeader calendarWeekDayHeader = null;
 
                 calendarWeekDayHeader =
-                    GridWeekDayHeaders.Children.FirstOrDefault(x => Grid.GetColumn(x) == column) as
-                        CalendarWeekDayHeader;
+                    GridWeekDayHeaders.Children
+                        .OfType<CalendarWeekDayHeader>()
+                        .FirstOrDefault(x => Grid.GetColumn(x) == column);
 
                 if (calendarWeekDayHeader == null)
                 {

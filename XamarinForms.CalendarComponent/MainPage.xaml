@@ -1,10 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:components="clr-namespace:XamarinForms.CalendarComponent.Components;assembly=XamarinForms.CalendarComponent"
-             xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
              xmlns:converters="clr-namespace:XamarinForms.CalendarComponent.Converters;assembly=XamarinForms.CalendarComponent"
-             ios:Page.UseSafeArea="true"
+             SafeAreaEdges="Container"
              x:Class="XamarinForms.CalendarComponent.MainPage"
              BackgroundColor="White">
 
@@ -13,17 +12,25 @@
         <converters:DayOfWeekToAbbreviatedName x:Key="DayOfWeekToAbbreviatedName" />
         <converters:DateTimeToDayConverter x:Key="DateTimeToDayConverter" />
 
+        <!-- Xamarin.Forms gave the iOS CheckBox a 44x44 frame; MAUI sizes it to the glyph only. -->
+        <Style TargetType="CheckBox">
+            <Setter Property="WidthRequest" Value="{OnPlatform iOS=44, Default=-1}" />
+            <Setter Property="HeightRequest" Value="{OnPlatform iOS=44, Default=-1}" />
+        </Style>
+
         <ControlTemplate x:Key="CalendarWeekDayHeaderControlTemplate">
             <Label Text="{TemplateBinding DayOfWeek, Converter={StaticResource DayOfWeekToAbbreviatedName}}"
                    TextColor="LightSlateGray"
                    HorizontalOptions="Center"
-                   FontSize="Small" />
+                   FontSize="14" />
         </ControlTemplate>
 
         <ControlTemplate x:Key="CalendarDayControlTemplate">
             <Grid>
 
                 <BoxView Color="LightGray"
+                         WidthRequest="40"
+                         HeightRequest="40"
                          CornerRadius="5">
 
                     <BoxView.Triggers>
@@ -73,7 +80,7 @@
                 <Label Text="{TemplateBinding Date, Converter={StaticResource DateTimeToDayConverter}}"
                        HorizontalOptions="Center"
                        VerticalOptions="Center"
-                       FontSize="Medium"
+                       FontSize="17"
                        TextColor="Black">
 
                     <Label.Triggers>
@@ -118,12 +125,14 @@
             <Grid>
 
                 <BoxView Color="#f2f2f2"
+                         WidthRequest="40"
+                         HeightRequest="40"
                          CornerRadius="5" />
 
                 <Label Text="{TemplateBinding Date, Converter={StaticResource DateTimeToDayConverter}}"
                        HorizontalOptions="Center"
                        VerticalOptions="Center"
-                       FontSize="Medium"
+                       FontSize="17"
                        TextColor="Gray" />
 
             </Grid>
@@ -133,6 +142,8 @@
             <Grid>
 
                 <BoxView Color="LightGray"
+                         WidthRequest="40"
+                         HeightRequest="40"
                          CornerRadius="5">
 
                     <BoxView.Triggers>
@@ -182,7 +193,7 @@
                 <Label Text="{TemplateBinding Date, Converter={StaticResource DateTimeToDayConverter}}"
                        HorizontalOptions="Center"
                        VerticalOptions="Center"
-                       FontSize="Medium"
+                       FontSize="17"
                        TextColor="Black">
 
                     <Label.Triggers>
@@ -205,7 +216,9 @@
 
     <ScrollView>
 
-        <Grid RowDefinitions="Auto,*">
+        <Grid RowDefinitions="Auto,*"
+              RowSpacing="6"
+              VerticalOptions="Start">
             
             <components:Calendar x:Name="Calendar"
                                  DayUpdated="Calendar_OnDayUpdated"
@@ -220,6 +233,7 @@
 
             <StackLayout Grid.Row="1" 
                          Padding="10"
+                         Spacing="6"
                          VerticalOptions="End"
                          Margin="0,20,0,0">
 
@@ -227,7 +241,8 @@
                        TextColor="Black" />
                 <StackLayout BindableLayout.ItemsSource="{Binding SelectedDays, Source={x:Reference Calendar}}"
                              Orientation="Horizontal"
-                             HorizontalOptions="Start">
+                             HorizontalOptions="Start"
+                             Spacing="6">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate>
                             <Label Text="{Binding ., Converter={StaticResource DateTimeToDayConverter}}"
@@ -237,7 +252,8 @@
 
                 </StackLayout>
 
-                <StackLayout VerticalOptions="EndAndExpand">
+                <StackLayout VerticalOptions="End"
+                             Spacing="6">
 
                     <Label
                         Text="{Binding Date, Source={x:Reference Calendar}, StringFormat='Current month: {0:M/yyy}'}"
