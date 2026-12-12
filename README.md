@@ -8,11 +8,6 @@ This repository contains Calendar control with following features:
 - show / hide weekends
 - select first day of a week
 
-```bash
-dotnet build Maui.CalendarComponent/Maui.CalendarComponent.csproj -t:Run -f net11.0-android
-dotnet test --project Maui.CalendarComponent.Tests/Maui.CalendarComponent.Tests.csproj
-```
-
 ## Code
 
 ```xml
