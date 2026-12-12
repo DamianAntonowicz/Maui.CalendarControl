@@ -3,6 +3,10 @@ using Microsoft.Maui.Dispatching;
 
 namespace Maui.CalendarComponent.Tests
 {
+    /// <summary>
+    /// Minimal headless platform so controls can be created outside of a device:
+    /// UI-thread work is executed synchronously.
+    /// </summary>
     public static class TestPlatform
     {
         public static void Init()
