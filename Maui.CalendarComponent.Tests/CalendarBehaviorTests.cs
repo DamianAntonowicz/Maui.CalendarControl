@@ -12,9 +12,6 @@ using Microsoft.Maui.Controls;
 
 namespace Maui.CalendarComponent.Tests
 {
-    /// <summary>
-    /// Behavioural tests for the Calendar control, run headless against the .NET MAUI control.
-    /// </summary>
     [Collection(nameof(UiCollection))]
     public class CalendarBehaviorTests
     {
