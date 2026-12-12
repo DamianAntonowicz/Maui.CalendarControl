@@ -4,7 +4,7 @@ using Android.Runtime;
 using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 
-namespace XamarinForms.CalendarComponent
+namespace Maui.CalendarComponent
 {
     [Application]
     public class MainApplication : MauiApplication

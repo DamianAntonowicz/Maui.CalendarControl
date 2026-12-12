@@ -1,4 +1,4 @@
-# Calendar control for .NET MAUI (formerly Xamarin.Forms)
+# Calendar control for .NET MAUI
 
 This repository contains Calendar control with following features:
 - customizing specific day with ControlTemplate
@@ -11,7 +11,7 @@ This repository contains Calendar control with following features:
 ## Requirements
 
 The solution targets **.NET 11** and **.NET MAUI** (`net11.0-android`, `net11.0-ios`).
-It was migrated from Xamarin.Forms 5; the control's API and behaviour are unchanged.
+The control's API and behaviour are unchanged by the migration to .NET MAUI.
 
 - .NET SDK 11.0.100+ (pinned via `global.json`)
 - `dotnet workload install maui`
@@ -19,8 +19,8 @@ It was migrated from Xamarin.Forms 5; the control's API and behaviour are unchan
 - iOS: Xcode 27.2 (required by .NET 11 for iOS)
 
 ```bash
-dotnet build XamarinForms.CalendarComponent/XamarinForms.CalendarComponent.csproj -t:Run -f net11.0-android
-dotnet test --project XamarinForms.CalendarComponent.Tests/XamarinForms.CalendarComponent.Tests.csproj
+dotnet build Maui.CalendarComponent/Maui.CalendarComponent.csproj -t:Run -f net11.0-android
+dotnet test --project Maui.CalendarComponent.Tests/Maui.CalendarComponent.Tests.csproj
 ```
 
 ## Code

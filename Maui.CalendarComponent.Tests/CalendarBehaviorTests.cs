@@ -4,22 +4,16 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using Xunit;
-using XamarinForms.CalendarComponent.Components;
-using XamarinForms.CalendarComponent.Converters;
-using Calendar = XamarinForms.CalendarComponent.Components.Calendar;
-#if XF
-using Xamarin.Forms;
-#else
+using Maui.CalendarComponent.Components;
+using Maui.CalendarComponent.Converters;
+using Calendar = Maui.CalendarComponent.Components.Calendar;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
-#endif
 
-namespace XamarinForms.CalendarComponent.Tests
+namespace Maui.CalendarComponent.Tests
 {
     /// <summary>
-    /// Behavioural tests for the Calendar control. The same file is compiled against the
-    /// migrated .NET MAUI control and (with the XF define) against the original
-    /// Xamarin.Forms control, so both implementations must produce identical results.
+    /// Behavioural tests for the Calendar control, run headless against the .NET MAUI control.
     /// </summary>
     [Collection(nameof(UiCollection))]
     public class CalendarBehaviorTests

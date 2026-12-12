@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XamarinForms.CalendarComponent", "XamarinForms.CalendarComponent\XamarinForms.CalendarComponent.csproj", "{57F0674D-7729-4B6F-BDFD-D4398F311E99}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Maui.CalendarComponent", "Maui.CalendarComponent\Maui.CalendarComponent.csproj", "{57F0674D-7729-4B6F-BDFD-D4398F311E99}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XamarinForms.CalendarComponent.Tests", "XamarinForms.CalendarComponent.Tests\XamarinForms.CalendarComponent.Tests.csproj", "{665C1D72-C77A-4C92-8EFF-16903B1EFE4E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Maui.CalendarComponent.Tests", "Maui.CalendarComponent.Tests\Maui.CalendarComponent.Tests.csproj", "{665C1D72-C77A-4C92-8EFF-16903B1EFE4E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

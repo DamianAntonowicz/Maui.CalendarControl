@@ -1,7 +1,7 @@
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 
-namespace XamarinForms.CalendarComponent
+namespace Maui.CalendarComponent
 {
     public partial class App : Application
     {

@@ -1,6 +1,6 @@
 using UIKit;
 
-namespace XamarinForms.CalendarComponent
+namespace Maui.CalendarComponent
 {
     public class Program
     {

@@ -5,7 +5,7 @@ using System.Linq;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 
-namespace XamarinForms.CalendarComponent.Components
+namespace Maui.CalendarComponent.Components
 {
     public partial class Calendar : ContentView
     {
@@ -269,8 +269,8 @@ namespace XamarinForms.CalendarComponent.Components
                 GridDays.ColumnDefinitions[6].Width = GridLength.Star;
             }
 
-            // Xamarin.Forms clamped children to the zero-width weekend columns; MAUI lets them
-            // overflow, so the days left in those columns have to be hidden explicitly.
+            // MAUI lets children overflow zero-width weekend columns (the pre-migration layout clamped them),
+            // so the days left in those columns have to be hidden explicitly.
             foreach (var calendarDay in _days)
             {
                 calendarDay.IsVisible = ShowWeekends || Grid.GetColumn(calendarDay) < 5;

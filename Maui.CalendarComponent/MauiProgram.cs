@@ -1,7 +1,7 @@
 using Microsoft.Maui.Controls.Hosting;
 using Microsoft.Maui.Hosting;
 
-namespace XamarinForms.CalendarComponent
+namespace Maui.CalendarComponent
 {
     public static class MauiProgram
     {

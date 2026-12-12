@@ -1,7 +1,7 @@
 using Foundation;
 using Microsoft.Maui;
 
-namespace XamarinForms.CalendarComponent
+namespace Maui.CalendarComponent
 {
     [Register("SceneDelegate")]
     public class SceneDelegate : MauiUISceneDelegate
