@@ -92,8 +92,6 @@ namespace Maui.CalendarComponent
 
         private void CheckBoxShowWeekends_OnCheckedChanged(object sender, CheckedChangedEventArgs e)
         {
-            // MAUI's Picker keeps SelectedIndex when ItemsSource is replaced (before the migration it was reset),
-            // which would push a different day into the TwoWay-bound Calendar.FirstDayOfWeek.
             var firstDayOfWeek = Calendar.FirstDayOfWeek;
 
             if (CheckBoxShowWeekends.IsChecked)

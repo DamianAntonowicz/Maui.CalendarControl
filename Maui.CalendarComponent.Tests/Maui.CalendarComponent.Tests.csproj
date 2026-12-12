@@ -1,10 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--
-    Headless behavioural tests for the Calendar control. The control sources are compiled
-    directly into this project (plain net11.0 + MAUI controls), so the tests run without
-    a device, simulator or emulator.
-  -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <UseMaui>true</UseMaui>

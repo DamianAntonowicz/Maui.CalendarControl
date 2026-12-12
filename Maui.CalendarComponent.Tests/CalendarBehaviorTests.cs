@@ -103,7 +103,7 @@ namespace Maui.CalendarComponent.Tests
 
             var firstOfJanuary = DayAt(calendar, January2021);
             Assert.Equal(0, Grid.GetRow(firstOfJanuary));
-            Assert.Equal(4, Grid.GetColumn(firstOfJanuary)); // Friday in a Monday-first week
+            Assert.Equal(4, Grid.GetColumn(firstOfJanuary));
         }
 
         [Fact]
@@ -142,7 +142,7 @@ namespace Maui.CalendarComponent.Tests
         {
             var calendar = CreateCalendar();
 
-            calendar.Date = new DateTime(2021, 2, 1); // Feb 2021 starts on Monday, 28 days
+            calendar.Date = new DateTime(2021, 2, 1);
 
             Assert.Equal(4, DaysGrid(calendar).RowDefinitions.Count);
             var shown = ShownDays(calendar);
@@ -150,7 +150,7 @@ namespace Maui.CalendarComponent.Tests
             Assert.Equal(new DateTime(2021, 2, 1), shown.First().Date);
             Assert.Equal(new DateTime(2021, 2, 28), shown.Last().Date);
 
-            calendar.Date = new DateTime(2021, 5, 1); // May 2021 starts on Saturday, needs 6 weeks
+            calendar.Date = new DateTime(2021, 5, 1);
 
             Assert.Equal(6, DaysGrid(calendar).RowDefinitions.Count);
             shown = ShownDays(calendar);
@@ -189,7 +189,6 @@ namespace Maui.CalendarComponent.Tests
                 Assert.Equal(0, grid.ColumnDefinitions[6].Width.Value);
             }
 
-            // Columns 5 and 6 have zero width, so only columns 0-4 are on screen.
             var onScreen = ShownDays(calendar).Where(d => Grid.GetColumn(d) <= 4).ToList();
             Assert.DoesNotContain(onScreen, d => d.Date.DayOfWeek == DayOfWeek.Saturday || d.Date.DayOfWeek == DayOfWeek.Sunday);
             Assert.Equal(21, onScreen.Count(d => d.Date.Month == 1));
