@@ -14,6 +14,8 @@ namespace Maui.CalendarComponent
         {
             InitializeComponent();
 
+            Calendar.Date = DateTime.Today;
+
             PickerFirstDayOfWeek.ItemsSource = Enum.GetValues(typeof(DayOfWeek));
             PickerFirstDayOfWeek.SelectedItem = Calendar.FirstDayOfWeek;
 
