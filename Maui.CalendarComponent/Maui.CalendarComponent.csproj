@@ -11,13 +11,10 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
 
-    <!-- Display name -->
     <ApplicationTitle>Maui.CalendarComponent</ApplicationTitle>
 
-    <!-- App Identifier -->
     <ApplicationId>com.companyname.maui.calendarcomponent</ApplicationId>
 
-    <!-- Versions -->
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
@@ -26,10 +23,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- App Icon (taken from the former Xamarin.iOS asset catalog) -->
     <MauiIcon Include="Resources\AppIcon\appicon.png" Color="#FFFFFF" />
 
-    <!-- Splash Screen: plain white, like the former Xamarin launch screens -->
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FFFFFF" BaseSize="128,128" />
   </ItemGroup>
 

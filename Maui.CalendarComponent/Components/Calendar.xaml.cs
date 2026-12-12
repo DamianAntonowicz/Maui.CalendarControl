@@ -269,8 +269,6 @@ namespace Maui.CalendarComponent.Components
                 GridDays.ColumnDefinitions[6].Width = GridLength.Star;
             }
 
-            // MAUI lets children overflow zero-width weekend columns (the pre-migration layout clamped them),
-            // so the days left in those columns have to be hidden explicitly.
             foreach (var calendarDay in _days)
             {
                 calendarDay.IsVisible = ShowWeekends || Grid.GetColumn(calendarDay) < 5;
