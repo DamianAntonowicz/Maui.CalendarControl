@@ -86,9 +86,8 @@ namespace Maui.CalendarComponent
             Calendar.Date = Calendar.Date.AddMonths(1);
         }
 
-        private async void Calendar_OnDayTapped(object sender, CalendarDayTappedEventArgs e)
+        private void Calendar_OnDayTapped(object sender, CalendarDayTappedEventArgs e)
         {
-            // await DisplayAlert(title: "", message: "You clicked on: " + e.CalendarDay.Date, cancel: "ok");
         }
 
         private void CheckBoxShowWeekends_OnCheckedChanged(object sender, CheckedChangedEventArgs e)
