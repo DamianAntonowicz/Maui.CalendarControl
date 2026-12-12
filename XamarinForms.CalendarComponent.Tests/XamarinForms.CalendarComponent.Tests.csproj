@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Headless behavioural tests for the Calendar control. The control sources are compiled
+    directly into this project (plain net11.0 + MAUI controls), so the tests run without
+    a device, simulator or emulator.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <UseMaui>true</UseMaui>
+    <SingleProject>false</SingleProject>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>XamarinForms.CalendarComponent.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\XamarinForms.CalendarComponent\Components\*.cs" Link="Control\Components\%(Filename)%(Extension)" />
+    <Compile Include="..\XamarinForms.CalendarComponent\Converters\*.cs" Link="Control\Converters\%(Filename)%(Extension)" />
+    <Compile Include="..\XamarinForms.CalendarComponent\Extensions\*.cs" Link="Control\Extensions\%(Filename)%(Extension)" />
+    <MauiXaml Include="..\XamarinForms.CalendarComponent\Components\Calendar.xaml" Link="Control\Components\Calendar.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+
+</Project>

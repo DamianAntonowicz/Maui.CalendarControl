@@ -1,6 +1,5 @@
-﻿using System;
-using Xamarin.Forms;
-using Xamarin.Forms.Xaml;
+using Microsoft.Maui;
+using Microsoft.Maui.Controls;
 
 namespace XamarinForms.CalendarComponent
 {
@@ -9,8 +8,11 @@ namespace XamarinForms.CalendarComponent
         public App()
         {
             InitializeComponent();
+        }
 
-            MainPage = new MainPage();
+        protected override Window CreateWindow(IActivationState activationState)
+        {
+            return new Window(new MainPage());
         }
 
         protected override void OnStart()

@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Xamarin.Forms;
+using Microsoft.Maui;
+using Microsoft.Maui.Controls;
 using XamarinForms.CalendarComponent.Components;
 
 namespace XamarinForms.CalendarComponent
@@ -92,6 +93,10 @@ namespace XamarinForms.CalendarComponent
 
         private void CheckBoxShowWeekends_OnCheckedChanged(object sender, CheckedChangedEventArgs e)
         {
+            // MAUI's Picker keeps SelectedIndex when ItemsSource is replaced (Xamarin.Forms reset it),
+            // which would push a different day into the TwoWay-bound Calendar.FirstDayOfWeek.
+            var firstDayOfWeek = Calendar.FirstDayOfWeek;
+
             if (CheckBoxShowWeekends.IsChecked)
             {
                 PickerFirstDayOfWeek.ItemsSource = Enum.GetValues(typeof(DayOfWeek));
@@ -105,7 +110,7 @@ namespace XamarinForms.CalendarComponent
                 PickerFirstDayOfWeek.ItemsSource = values;
             }
 
-            PickerFirstDayOfWeek.SelectedItem = Calendar.FirstDayOfWeek;
+            PickerFirstDayOfWeek.SelectedItem = firstDayOfWeek;
         }
     }
 
