@@ -14,7 +14,7 @@ This repository contains Calendar control with following features:
 <components:Calendar x:Name="Calendar"
                      DayUpdated="Calendar_OnDayUpdated"
                      DayTapped="Calendar_OnDayTapped"
-                     Date="01/01/21"
+                     Date="12/01/26"
                      ShowWeekends="True"
                      ShowDaysFromOtherMonths="True"
                      FirstDayOfWeek="Sunday"
@@ -32,5 +32,5 @@ This repository contains Calendar control with following features:
 
 ### Android
 
-![iOS](docs/Android_2.png)
-![iOS](docs/Android_1.png)
+![Android](docs/Android_2.png)
+![Android](docs/Android_1.png)

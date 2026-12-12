@@ -225,7 +225,6 @@
                                  ShowWeekends="{Binding IsChecked, Source={x:Reference CheckBoxShowWeekends}}"
                                  ShowDaysFromOtherMonths="{Binding IsChecked, Source={x:Reference CheckBoxShowDaysFromOtherMonths}}"
                                  FirstDayOfWeek="{Binding SelectedItem, Mode=TwoWay, Source={x:Reference PickerFirstDayOfWeek}}"
-                                 Date="01/01/21"
                                  SelectionMode="{Binding SelectedItem, Mode=TwoWay, Source={x:Reference PickerSelectionMode}}"
                                  DayControlTemplate="{StaticResource CalendarDayControlTemplate}"
                                  WeekDayHeaderControlTemplate="{StaticResource CalendarWeekDayHeaderControlTemplate}"/>
